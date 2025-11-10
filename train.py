@@ -23,7 +23,7 @@ with open(eval_list_path, 'w') as f:
 get_data_list(target_path,train_list_path,eval_list_path)
 
 #训练数据加载
-train_dataset = dataset('D:/PyProject/PythonProject/Chinese-herbal-medicine-recognition-based-on-VGG',mode='train')
+train_dataset = dataset('C:/Users/29416/Desktop/workspace',mode='train')
 train_loader = paddle.io.DataLoader(train_dataset, batch_size=32, shuffle=True)
 
 # 参数配置，要保留之前数据集准备阶段配置的参数，所以使用update更新字典
@@ -35,7 +35,7 @@ train_parameters.update({
     "learning_strategy": {                                    #优化函数相关的配置
         "lr": 0.0001                                          #超参数学习率
     },
-    "checkpoints": "D:/PyProject/PythonProject/Chinese-herbal-medicine-recognition-based-on-VGG/checkpoints"          #保存的路径
+    "checkpoints": "C:/Users/29416/Desktop/workspace/checkpoints"          #保存的路径
 })
 
 model = VGGNet()
@@ -61,8 +61,8 @@ for epo in range(train_parameters['num_epochs']):
         optimizer.clear_grad()
         if steps % train_parameters["skip_steps"] == 0:
             Iters.append(steps)
-            total_loss.append(float(loss.numpy()))
-            total_acc.append(float(acc.numpy()))
+            total_loss.append(loss.numpy()[0])
+            total_acc.append(acc.numpy()[0])
             #打印中间过程
             print('epo: {}, step: {}, loss is: {}, acc is: {}'\
                   .format(epo, steps, loss.numpy(), acc.numpy()))
