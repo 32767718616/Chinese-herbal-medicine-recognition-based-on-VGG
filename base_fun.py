@@ -13,7 +13,7 @@ random.seed(200)
 
 # 解压文件夹
 def unzip_data(src_path,target_path):
-    if(not os.path.isdir(target_path + "Chinese Medicine")): # 如果 目标路径 没有相同文件名的文件
+    if not os.path.isdir(target_path + "Chinese Medicine"): # 如果 目标路径 没有相同文件名的文件
         z = zipfile.ZipFile(src_path, 'r') # 已读的方式解压 源路径 下的zip文件
         z.extractall(path=target_path) # ？？？
         z.close() # 关闭指针
@@ -25,8 +25,14 @@ def get_data_list(target_path,train_list_path,eval_list_path):
     #存放所有类别的信息
     class_detail = []
     #获取所有类别保存的文件夹名称
-    data_list_path=target_path+"Chinese Medicine/"
-    class_dirs = os.listdir(data_list_path) # 将该路径下的文件夹名以list形式存储在calss_dirs中
+    # 解压后真正的“类别父目录”
+    data_list_path = os.path.join(target_path, "Chinese Medicine Infer")
+    if not os.path.exists(data_list_path):
+        raise FileNotFoundError(f"类别目录不存在：{data_list_path}")
+
+    # 只保留文件夹（类别）
+    class_dirs = [d for d in os.listdir(data_list_path)
+                  if os.path.isdir(os.path.join(data_list_path, d))]
     #总的图像数量
     all_class_images = 0
     #存放类别标签
@@ -46,7 +52,7 @@ def get_data_list(target_path,train_list_path,eval_list_path):
             #统计每个类别有多少张图片
             class_sum = 0 # 该类别的图片总量
             #获取类别路径 
-            path = data_list_path  + class_dir # 将某一类的路径存储在 path 中
+            path = os.path.join(data_list_path, class_dir)     # 当前类别的完整路径
             # 获取所有图片
             img_paths = os.listdir(path)
             for img_path in img_paths:                                  # 遍历文件夹下的每个图片
@@ -75,14 +81,12 @@ def get_data_list(target_path,train_list_path,eval_list_path):
   
     #乱序  
     random.shuffle(eval_list)
-    with open(eval_list_path, 'a') as f:
-        for eval_image in eval_list:
-            f.write(eval_image) 
+    with open(eval_list_path, 'w', encoding='utf-8') as f:
+        f.writelines(eval_list)
             
     random.shuffle(trainer_list)
-    with open(train_list_path, 'a') as f2:
-        for train_image in trainer_list:
-            f2.write(train_image) 
+    with open(train_list_path, 'w', encoding='utf-8') as f:
+        f.writelines(trainer_list)
 
     # 说明的json文件信息
     readjson = {}
