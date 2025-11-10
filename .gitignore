@@ -8,3 +8,4 @@
 /eval.txt
 /readme.json
 /train.txt
+/checkpoints/save_dir_final.pdparams
