@@ -1,0 +1,10 @@
+/Chinese Medicine Infer/
+/infer/
+/__MACOSX/
+/checkpoints/
+
+*.jpg
+
+/eval.txt
+/readme.json
+/train.txt

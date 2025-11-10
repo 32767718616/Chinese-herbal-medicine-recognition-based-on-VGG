@@ -1,3 +1,7 @@
+import os
+os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"   # 允许继续执行
+os.environ["OMP_NUM_THREADS"] = "1"
+
 import paddle
 from base_fun import unzip_data,get_data_list,dataset,draw_process
 from model import VGGNet

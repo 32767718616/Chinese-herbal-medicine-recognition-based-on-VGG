@@ -1,3 +1,6 @@
+import os
+os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"   # 允许继续执行
+os.environ["OMP_NUM_THREADS"] = "1"
 
 import time
 import paddle
@@ -5,16 +8,21 @@ from model import VGGNet
 import os
 import sys
 from PIL import Image
-import matplotlib as plt
+import matplotlib.pyplot as plt
 import numpy as np
 from base_fun import load_image
 from parameters import train_parameters
+from base_fun import get_data_list
+from parameters import train_parameters
 
+get_data_list(train_parameters['target_path'],
+              train_parameters['train_list_path'],
+              train_parameters['eval_list_path'])
 # 标签集
 label_dic = train_parameters['label_dict']
 
 # 加载训练过程保存的最后一个模型
-model__state_dict = paddle.load('work/checkpoints/save_dir_final.pdparams')
+model__state_dict = paddle.load('checkpoints/save_dir_final.pdparams')
 model_predict = VGGNet()
 model_predict.set_state_dict(model__state_dict) 
 model_predict.eval()
