@@ -73,7 +73,7 @@ for epo in range(train_parameters['num_epochs']):
         #保存模型参数
         if steps % train_parameters["save_steps"] == 0:
             save_path = train_parameters["checkpoints"]+"/"+"save_dir_" + str(steps) + '.pdparams'
-            print('save model to: ' + save_path)
+            print('save modelx to: ' + save_path)
             paddle.save(model.state_dict(),save_path)
 paddle.save(model.state_dict(),train_parameters["checkpoints"]+"/"+"save_dir_final.pdparams")
 draw_process("trainning loss","red",Iters,total_loss,"trainning loss")
